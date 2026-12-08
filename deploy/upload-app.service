@@ -1,0 +1,12 @@
+[Unit]
+Description=Flask upload app
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/upload-app
+ExecStart=/home/ubuntu/upload-app/venv/bin/gunicorn --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
